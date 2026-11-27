@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sanjay_my_goat/block.dart';
-import 'package:sanjay_my_goat/screen/home.dart';
+import 'package:mobile_application_development/block.dart';
+import 'package:mobile_application_development/screen/home.dart';
 
 void main() {
   runApp(const Towa());

@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import 'package:sanjay_my_goat/block.dart';
+import 'package:mobile_application_development/block.dart';
 
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
@@ -20,89 +20,112 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: isDarkMode
+          ? null
+          : const Color.fromARGB(255, 154, 247, 242),
       appBar: AppBar(
         leading: IconButton(
           onPressed: doSomething,
-          icon: const Icon(Icons.menu),
+          icon: const Icon(Icons.menu, color: Colors.black87),
         ),
         backgroundColor: Colors.blue,
-        title: const Text("Profile"),
+        elevation: 0,
+        title: const Text(
+          "Profile",
+          style: TextStyle(
+            color: Colors.black87,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
         actions: [
           IconButton(
-            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+              color: Colors.black87,
+            ),
             onPressed: onToggleTheme,
           ),
         ],
       ),
-      body: Center(
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            ClipOval(
-              child: Image.asset(
-                'assets/images/kokHao.png',
-                width: 200,
-                height: 200,
-                fit: BoxFit.cover,
+      body: SingleChildScrollView(
+        child: Center(
+          child: Column(
+            children: [
+              const SizedBox(height: 30),
+              ClipOval(
+                child: Image.asset(
+                  'assets/images/son.jpg',
+                  width: 130,
+                  height: 130,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              "Kok Hao",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
+              const SizedBox(height: 16),
+              Text(
+                "Chris is the Goat",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 24,
+                  color: isDarkMode ? Colors.white : Colors.black87,
+                ),
               ),
-              decoration: BoxDecoration(
-                color: Colors.grey,
-                borderRadius: BorderRadius.circular(88.888),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade400,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.school, size: 17, color: Colors.yellow),
+                    SizedBox(width: 6),
+                    Text(
+                      "Student",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.school, size: 17, color: Colors.yellow),
-                  SizedBox(width: 4),
-                  Text(
-                    "Student",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ],
+              const SizedBox(height: 40),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Block(
+                      "Miguel",
+                      "assets/images/miguel.jpg",
+                      colour: Color(0xFFEFE83B),
+                      number: "1000%",
+                    ),
+                    SizedBox(width: 12),
+                    Block(
+                      "Burger King",
+                      "assets/images/king.jpg",
+                      colour: Color(0xFF53D3F1),
+                      number: "2121%",
+                    ),
+                    SizedBox(width: 12),
+                    Block(
+                      "Tuff",
+                      "assets/images/tuff.jpg",
+                      colour: Color(0xFFF05D75),
+                      number: "6767%",
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 40),
-            const Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Block(
-                    "some title",
-                    "assets/images/Sanjay.png",
-                    colour: Colors.green,
-                    number: 19,
-                  ),
-                  Block(
-                    "some dummy text",
-                    "assets/images/kokHao.png",
-                    colour: Colors.green,
-                  ),
-                  Block(
-                    "bla bla bla",
-                    "assets/images/kokHao.png",
-                    colour: Colors.blue,
-                  ),
-                  Block(
-                    "bla bla bla",
-                    "assets/images/kokHao.png",
-                    colour: Colors.purpleAccent,
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
